@@ -1,32 +1,47 @@
-import React from 'react'
+import { useState } from 'react'
 import PropTypes from 'prop-types'
-import { Link } from 'react-router-dom'
+import { NavLink, Link } from 'react-router-dom'
 
+export default function Navbar({ title, about, mode, toggleMode }) {
+  const [open, setOpen] = useState(false)
+  const closeMenu = () => setOpen(false)
 
-export default function Navbar(props) {
   return (
-    <nav className={`navbar navbar-expand-lg ${props.mode} ? bg-${props.mode}`}>
-      <div className="container-fluid">
-        <Link className={`navbar-brand ${props.mode === 'light' ? 'text-dark' : 'text-light'}`} to="/">{props.title}</Link>
-        <div className=" navbar-collapse" id="navbarSupportedContent">
-          <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-            <li className="nav-item">
-              <Link className={`nav-link active ${props.mode === 'light' ? 'text-dark' : 'text-light'}`} aria-current="page" to="/">Home</Link>
-            </li>
-            <li className="nav-item">
-              <Link className={`nav-link ${props.mode === 'light' ? 'text-dark' : 'text-light'}`} to="/about">{props.about}</Link>
-            </li>
-          </ul>
-          <div className="form-check form-switch">
-            <input className="form-check-input" onClick={props.toggleMode} type="checkbox" role="switch" id="switchCheckDefault"/>
-              <label className={`form-check-label ${props.mode === 'light' ? 'text-dark' : 'text-light'}`} htmlFor="switchCheckDefault">Enable DarkMode</label>
-          </div>
-        </div>
+    <header className="navbar">
+      <div className="nav-inner">
+        <Link className="brand" to="/" onClick={closeMenu}>
+          <span className="brand-logo">T</span>
+          {title}
+        </Link>
+
+        <button
+          className="nav-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+
+        <nav className={`nav-links ${open ? 'open' : ''}`}>
+          <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/about" onClick={closeMenu}>{about}</NavLink>
+          <label className="theme-switch">
+            <input type="checkbox" checked={mode === 'dark'} onChange={toggleMode} />
+            <span className="slider" />
+            <span>{mode === 'dark' ? 'Dark' : 'Light'} mode</span>
+          </label>
+        </nav>
       </div>
-    </nav>
+    </header>
   )
 }
+
 Navbar.propTypes = {
   title: PropTypes.string.isRequired,
-  about: PropTypes.string.isRequired
+  about: PropTypes.string.isRequired,
+  mode: PropTypes.oneOf(['light', 'dark']).isRequired,
+  toggleMode: PropTypes.func.isRequired,
 }

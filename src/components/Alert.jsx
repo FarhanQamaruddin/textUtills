@@ -1,17 +1,23 @@
-import React from 'react'
+import PropTypes from 'prop-types'
 
-const Alert = (props) => {
-     const capitalize = (word) => {
-        const lower = word.toLowerCase();
-        return lower.charAt(0).toUpperCase() + lower.slice(1);
-    }
-    return (
-        <div style={{height: '50px'}}>
-        {props.alert && <div className={`alert alert-${props.alert.type} alert-dismissible fade show`} role="alert">
-                <strong>{capitalize(props.alert.type)}</strong>:{props.alert.msg}
-        </div>}
-        </div>
-    )
+export default function Alert({ alert }) {
+  if (!alert) return null
+
+  const label = alert.type.charAt(0).toUpperCase() + alert.type.slice(1).toLowerCase()
+
+  return (
+    <div className="toast-wrap" role="status" aria-live="polite">
+      <div key={alert.msg + alert.type} className={`toast toast-${alert.type}`}>
+        <strong>{label}</strong>
+        <span>{alert.msg}</span>
+      </div>
+    </div>
+  )
 }
 
-export default Alert
+Alert.propTypes = {
+  alert: PropTypes.shape({
+    msg: PropTypes.string,
+    type: PropTypes.string,
+  }),
+}
